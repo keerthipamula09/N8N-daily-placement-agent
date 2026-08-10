@@ -1,0 +1,431 @@
+{
+  "name": "N8N Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        0
+      ],
+      "id": "49e483da-aa94-443c-ba6c-b7327acbaae1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        384,
+        -32
+      ],
+      "id": "6f6e96fc-bc16-4c5b-b970-faadf2308ff9",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "30cd69ca-e2d3-4f69-9550-0b5700f7514e",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1DuhFzC16psIHv2Hm60bY3zzkbkW5uLf3AIARjgLj3aI",
+          "mode": "list",
+          "cachedResultName": "Students details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DuhFzC16psIHv2Hm60bY3zzkbkW5uLf3AIARjgLj3aI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DuhFzC16psIHv2Hm60bY3zzkbkW5uLf3AIARjgLj3aI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -448,
+        0
+      ],
+      "id": "2812e921-f5f1-4f99-ad40-6c9eebcf7927",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9AJtkKvbUvDF8A5b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1DuhFzC16psIHv2Hm60bY3zzkbkW5uLf3AIARjgLj3aI",
+          "mode": "list",
+          "cachedResultName": "Students details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DuhFzC16psIHv2Hm60bY3zzkbkW5uLf3AIARjgLj3aI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DuhFzC16psIHv2Hm60bY3zzkbkW5uLf3AIARjgLj3aI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "S.no": "1",
+            "Name": "Keerthana",
+            "Mail Id": "pamulakeerthana131@gmail.com",
+            " Apttitude Questions": "Apttitude",
+            "Coding": "Coding",
+            "Interview tips": "Interview tips"
+          },
+          "matchingColumns": [
+            "S.no"
+          ],
+          "schema": [
+            {
+              "id": "S.no",
+              "displayName": "S.no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mail Id",
+              "displayName": "Mail Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Apttitude Questions",
+              "displayName": " Apttitude Questions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Coding",
+              "displayName": "Coding",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Interview tips",
+              "displayName": "Interview tips",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        -16
+      ],
+      "id": "97f7de2c-ec9e-4291-83e7-31d98f872ca3",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9AJtkKvbUvDF8A5b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"Mail Id\"]}}",
+        "subject": "=Hello {{$json[\"Name\"]}}",
+        "message": "=<h2>Hello {{$json[\"Name\"]}},</h2>\n<p>Today's learning content:</p>\n\n<h3>1. Aptitude</h3>\n<p><b>Q:</b> A and B can complete a work in 10 days. B and C in 15 days. A and C in 20 days. How many days will A alone take?<br>\n<b>Answer:</b> 24 days<br>\n<b>Explanation:</b> A+B = 1/10, B+C = 1/15, A+C = 1/20. Adding all: 2(A+B+C) = 1/10 + 1/15 + 1/20 = 13/60. So A+B+C = 13/120. Then A = (A+B+C) - (B+C) = 13/120 - 1/15 = 5/120 = 1/24. So A = 24 days</p>\n\n<h3>2. Coding</h3>\n<p><b>Q:</b> Write a Python function to check if a number is Palindrome<br>\n<b>Code:</b><br>\n<code>def is_palindrome(n):<br>&nbsp;&nbsp;s = str(n)<br>&nbsp;&nbsp;return s == s[::-1]<br><br>print(is_palindrome(121))</code><br>\n<b>Output:</b> True</p>\n\n<h3>3. Interview Tip</h3>\n<p><b>Q:</b> \"Why should we hire you?\"<br>\n<b>Tip:</b> Skills + Value + Company fit cheppu. 3 parts lo answer ivvu.<br>\n<b>Example:</b> \"I have strong skills in Python and Data Structures. I am a fast learner and worked on 2 projects. I believe I can contribute to your team and grow with the company.\"</p>\n\n<br><p>Best Regards<br>Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        784,
+        -16
+      ],
+      "id": "082c16c5-7fce-4869-be8a-9a95426fb827",
+      "name": "Send a message",
+      "webhookId": "dd3a2817-1359-4e7f-a186-9a01b495a322",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HZ2UFqPuvFSTuCSt",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "AQ.Ab8RN6KdyVpHNA6Ggz5xWSUr6P61eu9Rz6tf2UJu7oSFBWJ1kg"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a placement agent. Give 10 aptitude questions with answers for engineering freshers. Format: Q1: Question \\n Ans: Answer\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        80,
+        -192
+      ],
+      "id": "73f055db-68b4-4ac0-967f-f78668f94d6d",
+      "name": "Aptitude"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "AQ.Ab8RN6KdyVpHNA6Ggz5xWSUr6P61eu9Rz6tf2UJu7oSFBWJ1kg"
+            },
+            {
+              "name": "Content-Type",
+              "value": "applcation/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a placement agent. Give 5 coding interview questions for freshers in Java with code and explanation. Difficulty: Easy to Medium\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        80,
+        -16
+      ],
+      "id": "e2e74024-1b70-4096-be86-833da7183dbd",
+      "name": "Coding"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "AQ.Ab8RN6KdyVpHNA6Ggz5xWSUr6P61eu9Rz6tf2UJu7oSFBWJ1kg"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/jsn"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a placement agent. Give 7 important interview tips for freshers to get placed in IT companies. Write in simple Telugu + English mix.\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        80,
+        176
+      ],
+      "id": "ed5cb329-142f-48b3-80e0-f64a156bff64",
+      "name": "Interview tips"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aptitude",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Coding",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Interview tips",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aptitude": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coding": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Interview tips": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "53f1b9e1-ef61-4557-97ff-045f06378a66",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1baef33d7251b2d8e2307ea422d5993df456a301f3d9383d4e7bf58ba7c57dbe"
+  },
+  "nodeGroups": [],
+  "id": "gDhSlO9KlzwyyHTk",
+  "tags": []
+}
